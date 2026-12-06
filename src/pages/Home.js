@@ -1,13 +1,15 @@
 import React from "react";
 import { FiArrowRight } from "react-icons/fi";
 import { Link } from "react-router-dom";
-
+import { HighlightText } from "../components/core/HomePage/HighlightText";
+import { Button } from "../components/core/HomePage/Button";
+import Banner from "../assets/Images/banner.mp4";
 const Home = () => {
   return (
-    <div className="flex flex-1 justify-center items-center text-white text-3xl h-full">
+    <div>
       {/* Section 1 */}
-      <div className="relative mx-auto flex flex-col w-11/12 items-center text-white justify-between">
-        
+      <div className="relative mx-auto flex flex-col w-11/12 items-center max-w-maxContent text-white justify-between">
+
         <Link to={"/signup"}>
             <div className="mx-auto rounded-full bg-richblack-800 font-bold text-richblack-200 transition-all 
             duration-200 hover:scale-95 w-fit mt-16 p-1 group">
@@ -18,7 +20,31 @@ const Home = () => {
             </div>
         </Link> 
 
-        
+        <div className="text-center text-4xl font-semibold mt-7">
+          Empower Your Future with
+          <HighlightText text={"Coding Skills"}></HighlightText>
+        </div>
+
+        <div className="w-[90%] text-center text-lg font-bold text-richblack-300 mt-4">
+          With our online coding courses, you can learn at your own pace, from anywhere in the world, and get access to a wealth of resources, including hands-on projects, quizzes, and personalized feedback from instructors. 
+        </div>
+
+        <div className="flex flex-row gap-7 mt-8">
+            <Button active={true} linkto={"/signup"}>
+              Learn More
+            </Button>
+
+            <Button active={false} linkto={"/login"}>
+              Book a Demo
+            </Button>
+        </div>
+
+        <div className="shadow-blue-200 mx-3 my-14">
+          <video muted loop autoPlay>
+              <source src={Banner} type="video/mp4"/>
+          </video>
+        </div>
+
       </div>
       {/* Section 2 */}
       {/* Section 3 */}
