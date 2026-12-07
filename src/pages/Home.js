@@ -14,7 +14,7 @@ const Home = () => {
 
         <Link to={"/signup"}>
             <div className="mx-auto rounded-full bg-richblack-800 font-bold text-richblack-200 transition-all 
-            duration-200 hover:scale-95 w-fit mt-16 p-1 group">
+            duration-200 hover:scale-95 hover:shadow-lg hover:shadow-blue-200/30 w-fit mt-16 p-1 group shadow-lg shadow-blue-200/20">
               <div className="flex flex-row gap-2 items-center rounded-full px-10 py-[5px] group-hover:bg-richblack-900">
                 <p>Become an Instructor</p>
                 <FiArrowRight />
@@ -41,15 +41,15 @@ const Home = () => {
             </Button>
         </div>
 
-        <div className="shadow-blue-200 mx-3 my-14">
-          <video muted loop autoPlay>
+        <div className="mx-3 my-14 w-full max-w-5xl overflow-hidden rounded-xl border border-richblack-700 shadow-2xl shadow-blue-200/20">
+          <video className="block h-auto w-full" muted loop autoPlay>
               <source src={Banner} type="video/mp4"/>
           </video>
         </div>
         
         
         {/* Code Section 1 */}
-        <div>
+        <div className="w-full">
           <CodeBlocks 
             position={"lg:flex-row"}
             heading={
@@ -83,7 +83,7 @@ const Home = () => {
         </div>
 
          {/* Code Section 2 */}
-        <div>
+        <div className="w-full">
           <CodeBlocks 
             position={"lg:flex-row-reverse"}
             heading={

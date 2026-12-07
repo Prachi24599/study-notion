@@ -1,19 +1,18 @@
 import React from 'react';
 import { Button } from './Button';
-import { HighlightText } from './HighlightText';
 import { FiArrowRight } from "react-icons/fi";
 import { TypeAnimation } from 'react-type-animation';
 
 const CodeBlocks = ({position, heading, subheading, ctabtn1, ctabtn2, codeblock, backgroundGradient, codeColor}) => {
   return (
-    <div className={`flex ${position} my-20 justify-between gap-10`}>
+    <div className={`mx-auto my-12 flex w-full ${position} items-center justify-between gap-10 lg:my-20 lg:gap-16`}>
         {/**Section 1 */}
-        <div className='w-[50%] flex flex-col gap-8'>
+        <div className='flex w-full min-w-0 flex-col gap-6 lg:w-1/2 lg:gap-8'>
             {heading}
             <div className='text-richblack-300 font-bold'>
                 {subheading}
             </div>
-            <div className='flex gap-7 mt-7'>
+            <div className='mt-4 flex flex-wrap gap-4 lg:mt-7 lg:gap-7'>
                 <Button active={ctabtn1.active} linkto={ctabtn1.linkto}>
                     <div className='flex gap-2 items-center'>
                         {ctabtn1.btnText}
@@ -28,9 +27,8 @@ const CodeBlocks = ({position, heading, subheading, ctabtn1, ctabtn2, codeblock,
         </div>
 
          {/**Section 2 */}
-        <div className='h-fit flex flex-row text-[15px] w-[100%] py-4 lg:w-[500px]'>
-            {/**TODO Add BG Gradient */}
-            <div className='text-center flex flex-col w-[10%] text-richblack-400 font-inter font-bold'>
+        <div className='relative flex h-fit w-full min-w-0 flex-row rounded-xl border border-richblack-700 bg-gradient-to-br from-richblack-700/70 via-richblack-800 to-richblack-900 px-4 py-5 text-[15px] shadow-[0_20px_60px_rgba(17,138,178,0.18)] lg:w-1/2 lg:px-6 lg:py-6'>
+            <div className='flex w-[10%] flex-col text-center font-inter font-bold text-richblack-400'>
                 <p>1</p>
                 <p>2</p>
                 <p>3</p>
@@ -45,10 +43,9 @@ const CodeBlocks = ({position, heading, subheading, ctabtn1, ctabtn2, codeblock,
                 <p>12</p>
                 <p>13</p>
                 <p>14</p>
-                <p>15</p>
             </div>
 
-            <div className={`w-[90%] flex flex-col gap-2 font-bold font-mono ${codeColor} pr-2`}>
+            <div className={`flex w-[90%] min-w-0 flex-col gap-2 break-words pr-2 font-mono font-bold ${codeColor}`}>
                 <TypeAnimation
                     sequence={[codeblock, 5000, ""]}
                     repeat={Infinity}
