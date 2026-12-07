@@ -5,6 +5,8 @@ import { HighlightText } from "../components/core/HomePage/HighlightText";
 import { Button } from "../components/core/HomePage/Button";
 import Banner from "../assets/Images/banner.mp4";
 import CodeBlocks from "../components/core/HomePage/CodeBlocks";
+import TimelineSection from "../components/core/HomePage/TimelineSection";
+import LearningLanguageSection from "../components/core/HomePage/LearningLanguageSection";
 
 const Home = () => {
   return (
@@ -116,7 +118,59 @@ const Home = () => {
         </div>
 
       </div>
+
       {/* Section 2 */}
+      <div className="bg-pure-greys-5 text-richblack-700">
+          <div className="homepage_bg h-[333px]">
+              <div className="w-11/12 max-w-maxContent flex items-center gap-5 mx-auto pt-32 justify-center">
+                  <div className="flex flex-row gap-7 text-black">
+                      <Button active={true} linkto={"/signup"}>
+                          <div className="flex flex-row items-center gap-2">
+                            Explore Full Catalog
+                            <FiArrowRight/>
+                          </div>
+                      </Button>
+                      <Button active={false} linkto={"/signup"}>
+                        <div>
+                          Learn more
+                        </div>
+                      </Button>
+                  </div>
+              </div>
+          </div>
+
+          <div className="mx-auto w-11/12 max-w-maxContent flex flex-col items-center justify-center gap-5">
+            <div className="grid w-full grid-cols-1 items-center gap-8 md:grid-cols-2 mt-10 mb-10">
+
+              <div className="text-4xl font-semibold">
+                Get the skils you need for a
+                <HighlightText text="Job that is in demand"/>
+              </div>
+
+              <div className="flex flex-col gap-10 items-start">
+                <div className="text-[16px]">
+                  The modern StudyNotion is the dictates its own terms. Today, to be a competitive specialist requires more than professional skills.
+                </div>
+                {/* <div className="w-[30%]"> */}
+                  <Button active={true} linkto={"/signup"}>
+                    <div>
+                      Learn more
+                    </div>
+                  </Button>
+                {/* </div> */}
+                
+              </div>
+
+            </div>
+          </div>
+
+          <TimelineSection />
+
+          <LearningLanguageSection />
+
+      </div>
+
+
       {/* Section 3 */}
       {/* Footer */}
 

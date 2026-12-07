@@ -21,7 +21,7 @@ const CodeBlocks = ({position, heading, subheading, ctabtn1, ctabtn2, codeblock,
                 </Button>
 
                 <Button active={ctabtn2.active} linkto={ctabtn2.linkto}>
-                        {ctabtn1.btnText}
+                        {ctabtn2.btnText}
                 </Button>
             </div>
         </div>
