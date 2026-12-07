@@ -48,7 +48,7 @@ const Home = () => {
         </div>
         
         
-        {/* Code Section 2 */}
+        {/* Code Section 1 */}
         <div>
           <CodeBlocks 
             position={"lg:flex-row"}
@@ -70,6 +70,39 @@ const Home = () => {
             ctabtn2={
               {
                 btnText : "Learn more",
+                linkto : "/login",
+                active : false
+              }
+            }
+
+            codeblock={`<!DOCTYPE html>\n<html>\n<head>\n<title>Example</title>\n<link rel="stylesheet"href="styles.css">\n</head>\n<body>\n<h1><a href="/">Header</a></h1>\n<nav>\n<a href="one/">One</a><ahref="two/">Two</a><a href="three/">Three</a>\n</nav>\n</body>\n<html>
+              `}
+
+            codeColor={"text-yellow-25"}
+          />
+        </div>
+
+         {/* Code Section 2 */}
+        <div>
+          <CodeBlocks 
+            position={"lg:flex-row-reverse"}
+            heading={
+              <div className="text-4xl font-semibold">
+                  Start
+                  <HighlightText text={"coding in seconds"}/>
+              </div>
+            }
+            subheading={"Go ahead, give it a try. Our hands-on learning environment means you'll be writing real code from your very first lesson."}
+            ctabtn1={
+              {
+                btnText : "Continue Lesson",
+                linkto : "/login",
+                active : true
+              }
+            }
+            ctabtn2={
+              {
+                btnText : "Learn More",
                 linkto : "/login",
                 active : false
               }
