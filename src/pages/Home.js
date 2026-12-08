@@ -162,11 +162,11 @@ const Home = () => {
               </div>
 
             </div>
+
+            <TimelineSection />
+
+            <LearningLanguageSection />
           </div>
-
-          <TimelineSection />
-
-          <LearningLanguageSection />
 
       </div>
 
