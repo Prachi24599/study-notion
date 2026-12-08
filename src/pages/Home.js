@@ -7,6 +7,9 @@ import Banner from "../assets/Images/banner.mp4";
 import CodeBlocks from "../components/core/HomePage/CodeBlocks";
 import TimelineSection from "../components/core/HomePage/TimelineSection";
 import LearningLanguageSection from "../components/core/HomePage/LearningLanguageSection";
+import InstructorSection from "../components/core/HomePage/InstructorSection";
+import ReviewSection from "../components/core/HomePage/ReviewSection";
+import ExploreMore from "../components/core/HomePage/ExploreMore.jsx";
 
 const Home = () => {
   return (
@@ -117,6 +120,7 @@ const Home = () => {
           />
         </div>
 
+        <ExploreMore/>
       </div>
 
       {/* Section 2 */}
@@ -172,6 +176,11 @@ const Home = () => {
 
 
       {/* Section 3 */}
+      <div className="w-11/12 mx-auto max-w-maxContent flex-col items-center justify-between gap-8 first-letter, bg-richblack-900 text-white">
+            <InstructorSection />
+            <ReviewSection />
+      </div>
+
       {/* Footer */}
 
     </div>
