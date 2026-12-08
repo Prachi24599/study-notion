@@ -37,7 +37,7 @@ const LearningLanguageSection = () => {
 
       </div>
 
-      <div className='w-fit mx-auto'>
+      <div className='w-fit mx-auto mb-8'>
         <Button active={true} linkto={"/signup"} >
             <div>Learn more</div>
         </Button>
