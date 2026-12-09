@@ -4,11 +4,17 @@ import logo from "../../assets/Logo.svg";
 import { toast } from "react-hot-toast";
 import { NavbarLinks } from "../../data/navbar-links"
 import { useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { AiOutlineShoppingCart } from "react-icons/ai";
+import ProfileDropDown from "../core/Auth/ProfileDropDown";
 
-const Navbar = (props) => {
+const Navbar = () => {
+
+  const {token} = useSelector((state) => state.auth);
+  const {user} = useSelector((state) => state.profile);
+  const {totalItems} = useSelector((state) => state.cart);
+
   const location = useLocation();
-  let isLoggedIn = props.isLoggedIn;
-  let setIsLoggedIn = props.setIsLoggedIn;
 
   const matchRoute = (route) => {
     return matchPath({path:route}, location.pathname);
@@ -41,43 +47,42 @@ const Navbar = (props) => {
         </ul>
       </nav>
       {/* Login Signup Logout Dashboard */}
-      <div className="flex items-center gap-x-4">
-        {/* Login button will be visible only when user is not logged in */}
-
-        {!isLoggedIn && (
-          <Link to="/login">
-            <button className="bg-richblack-800 text-richblack-100 py-[8px] px-[12px] rounded-[8px] border border-richblack-700">
-              Log in
-            </button>
-          </Link>
-        )}
-        {!isLoggedIn && (
-          <Link to="/signup">
-            <button className="bg-richblack-800 text-richblack-100 py-[8px] px-[12px] rounded-[8px] border border-richblack-700">
-              Sign up
-            </button>
-          </Link>
-        )}
-        {isLoggedIn && (
-          <Link to="/">
-            <button
-              className="bg-richblack-800 text-richblack-100 py-[8px] px-[12px] rounded-[8px] border border-richblack-700"
-              onClick={() => {
-                setIsLoggedIn(false);
-                toast.success("Logged Out");
-              }}
-            >
-              Log Out
-            </button>
-          </Link>
-        )}
-        {isLoggedIn && (
-          <Link to="/dashboard">
-            <button className="bg-richblack-800 text-richblack-100 py-[8px] px-[12px] rounded-[8px] border border-richblack-700">
-              Dashboard
-            </button>
-          </Link>
-        )}
+      <div className="flex gap-x-4 items-center">
+          {
+            user && user?.accountType !== "Instructor" && (
+              <Link to="/dashboard/cart" className="relative">
+                  <AiOutlineShoppingCart />
+                  {
+                    totalItems > 0 && (
+                      <span>
+                          {totalItems}
+                      </span>
+                    )
+                  }
+              </Link>
+            )
+          }
+          {
+            token === null && (
+              <Link to="/login">
+                <button className="border border-richblack-700 bg-richblack-800 px-[12px] py-[8px] text-richblack-100 rounded-md">
+                  Log in
+                </button>
+              </Link>
+            )
+          }
+          {
+            token === null && (
+              <Link to="/signup">
+                <button className="border border-richblack-700 bg-richblack-800 px-[12px] py-[8px] text-richblack-100 rounded-md">
+                  Sign up
+                </button>
+              </Link>
+            )
+          }
+          {
+            token !== null && <ProfileDropDown/>
+          }
       </div>
     </div>
   );

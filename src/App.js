@@ -13,10 +13,10 @@ function App() {
 
   return (
     <div className="w-screen min-h-screen bg-richblack-900 flex flex-col font-inter">
-      <Navbar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
+      <Navbar/>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route
+        {/* <Route
           path="/login"
           element={<Login setIsLoggedIn={setIsLoggedIn} />}
         />
@@ -31,7 +31,7 @@ function App() {
               <Dashboard />
             </PrivateRoute>
           }
-        />
+        /> */}
       </Routes>
     </div>
   );
