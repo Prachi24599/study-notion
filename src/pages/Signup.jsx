@@ -1,5 +1,5 @@
 import React from "react";
-import Template from "../components/Template";
+import Template from "../components/core/Auth/Template.jsx";
 import signupImg from "../assets/signup.png";
 
 const Signup = ({ setIsLoggedIn }) => {

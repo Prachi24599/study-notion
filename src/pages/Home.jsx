@@ -1,14 +1,14 @@
 import React from "react";
 import { FiArrowRight } from "react-icons/fi";
 import { Link } from "react-router-dom";
-import { HighlightText } from "../components/core/HomePage/HighlightText";
-import { Button } from "../components/core/HomePage/Button";
+import { HighlightText } from "../components/core/HomePage/HighlightText.jsx";
+import { Button } from "../components/core/HomePage/Button.jsx";
 import Banner from "../assets/Images/banner.mp4";
-import CodeBlocks from "../components/core/HomePage/CodeBlocks";
-import TimelineSection from "../components/core/HomePage/TimelineSection";
-import LearningLanguageSection from "../components/core/HomePage/LearningLanguageSection";
-import InstructorSection from "../components/core/HomePage/InstructorSection";
-import ReviewSection from "../components/core/HomePage/ReviewSection";
+import CodeBlocks from "../components/core/HomePage/CodeBlocks.jsx";
+import TimelineSection from "../components/core/HomePage/TimelineSection.jsx";
+import LearningLanguageSection from "../components/core/HomePage/LearningLanguageSection.jsx";
+import InstructorSection from "../components/core/HomePage/InstructorSection.jsx";
+import ReviewSection from "../components/core/HomePage/ReviewSection.jsx";
 import ExploreMore from "../components/core/HomePage/ExploreMore.jsx";
 
 const Home = () => {
