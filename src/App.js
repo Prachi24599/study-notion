@@ -1,35 +1,40 @@
 import "./App.css";
 import Navbar from "./components/common/Navbar";
 import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
-import Dashboard from "./pages/Dashboard";
+import OpenRoute from "./components/core/Auth/OpenRoute";
+import Login from "../src/components/core/Auth/LoginForm";
+import Signup from "../src/components/core/Auth/SignupForm";
 import { Routes, Route } from "react-router-dom";
-import { useState } from "react";
-import PrivateRoute from "./components/PrivateRoute";
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   return (
     <div className="w-screen min-h-screen bg-richblack-900 flex flex-col font-inter">
       <Navbar/>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route
+            path="signup"
+            element={
+              <OpenRoute>
+                <Signup />
+              </OpenRoute>
+            }
+          />
+          <Route
+          path="login"
+          element={
+            <OpenRoute>
+              <Login />
+            </OpenRoute>
+          }
+        />
         {/* <Route
-          path="/login"
-          element={<Login setIsLoggedIn={setIsLoggedIn} />}
-        />
-        <Route
-          path="/signup"
-          element={<Signup setIsLoggedIn={setIsLoggedIn} />}
-        />
-        <Route
           path="/dashboard"
           element={
-            <PrivateRoute isLoggedIn={isLoggedIn}>
+            <OpenRoute>
               <Dashboard />
-            </PrivateRoute>
+            </OpenRoute>
           }
         /> */}
       </Routes>
