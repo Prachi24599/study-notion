@@ -19,6 +19,7 @@ const Navbar = () => {
   const location = useLocation();
 
   const [subLinks, setSubLinks] = useState([]);
+  const [isCatalogOpen, setIsCatalogOpen] = useState(false);
 
   const fetchSubLinks = async() => {
       try{
@@ -51,36 +52,37 @@ const Navbar = () => {
             NavbarLinks.map((link, index) => (
               <li key={index} className="cursor-pointer">
                   {
-                    link.title === "Catalog" ? ( 
-                      <div className="relative flex flex-row gap-1 justify-center items-center group">
+                    link.title === "Catalog" ? (
+                      <div className="relative flex items-center gap-1">
+                        <button
+                          type="button"
+                          aria-expanded={isCatalogOpen}
+                          onClick={() => setIsCatalogOpen((open) => !open)}
+                          className="flex items-center gap-1"
+                        >
+                          <span>{link.title}</span>
+                          <MdKeyboardArrowDown />
+                        </button>
 
-                        <p>{link.title}</p>
-                        <MdKeyboardArrowDown />
-
-                        <div className="invisible absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[50%]
-                          flex flex-col rounded-md bg-richblack-5 p-4 text-richblack-900
-                          opacity-0 transition-all duration-200 group-hover:visible
-                          group-hover:opacity-100 lg:w-[300px]">
-                            <div className="absolute left-[50%] top-0 translate-x-[80%] translate-y-[-40%] h-6 w-6 rotate-45 rounded bg-richblack-5">
-                             
-                            </div>
-
-                            {
-                                subLinks.length ? (
-                                  subLinks.map((subLink, index) => (
-                                    <Link
-                                      to={`/catalog/${subLink?.name.split(" ").join("-").toLowerCase()}`}
-                                      key={index}
-                                      className="rounded-lg bg-transparent py-4 pl-4 hover:bg-richblack-50"
-                                    >
-                                      <p>{subLink.name}</p>
-                                    </Link>
-                                  ))
-                                ) : (
-                                  <p>No courses found</p>
-                                )
-                              }
-                        </div>
+                        {isCatalogOpen && (
+                          <div className="absolute left-1/2 top-full z-50 mt-2 flex w-[300px] -translate-x-1/2 flex-col rounded-md bg-richblack-5 p-4 text-richblack-900">
+                            <div className="absolute left-[60%] top-0 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded bg-richblack-5" />
+                            {subLinks.length ? (
+                              subLinks.map((subLink, index) => (
+                                <Link
+                                  to={`/catalog/${subLink?.name.split(" ").join("-").toLowerCase()}`}
+                                  key={index}
+                                  onClick={() => setIsCatalogOpen(false)}
+                                  className="rounded-lg bg-transparent py-4 pl-4 hover:bg-richblack-50"
+                                >
+                                  <p>{subLink.name}</p>
+                                </Link>
+                              ))
+                            ) : (
+                              <p>No courses found</p>
+                            )}
+                          </div>
+                        )}
                       </div>
                       ) : <Link to={link?.path}>
                           <p className={`${matchRoute(link?.path) ? "text-yellow-25" : "text-richblack-25"}`}>
