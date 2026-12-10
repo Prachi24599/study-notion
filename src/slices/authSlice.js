@@ -3,7 +3,9 @@ import {createSlice} from "@reduxjs/toolkit";
 const initialState = {
     token : localStorage.getItem("token") 
         ? JSON.parse(localStorage.getItem("token"))
-        : null
+        : null,
+    signupData: null,
+    loading: false,
 }
 
 const authSlice = createSlice({
@@ -13,8 +15,14 @@ const authSlice = createSlice({
         setToken(state, value){
             state.token = value.payload;
         },
+        setSignupData(state, action) {
+            state.signupData = action.payload;
+        },
+        setLoading(state, action) {
+            state.loading = action.payload;
+        },
     },
 })
 
-export const {setToken} = authSlice.actions;
+export const {setToken, setSignupData, setLoading} = authSlice.actions;
 export default authSlice.reducer;
