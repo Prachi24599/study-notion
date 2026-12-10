@@ -2,8 +2,9 @@ import "./App.css";
 import Navbar from "./components/common/Navbar";
 import Home from "./pages/Home";
 import OpenRoute from "./components/core/Auth/OpenRoute";
-import Login from "../src/components/core/Auth/LoginForm";
-import Signup from "../src/components/core/Auth/SignupForm";
+import AuthTemplate from "./components/core/Auth/Template";
+import loginImage from "./assets/login.png";
+import signupImage from "./assets/signup.png";
 import { Routes, Route } from "react-router-dom";
 
 function App() {
@@ -17,7 +18,13 @@ function App() {
             path="signup"
             element={
               <OpenRoute>
-                <Signup />
+                <AuthTemplate
+                  title="Join the millions learning to code with StudyNotion for free"
+                  description1="Build skills for today, tomorrow and beyond."
+                  description2="Education to future-proof your career."
+                  image={signupImage}
+                  formType="signup"
+                />
               </OpenRoute>
             }
           />
@@ -25,7 +32,13 @@ function App() {
           path="login"
           element={
             <OpenRoute>
-              <Login />
+              <AuthTemplate
+                title="Welcome Back"
+                description1="Build skills for today, tomorrow, and beyond."
+                description2="Education to future-proof your career."
+                image={loginImage}
+                formType="login"
+              />
             </OpenRoute>
           }
         />

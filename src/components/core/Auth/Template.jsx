@@ -13,7 +13,7 @@ function Template({ title, description1, description2, image, formType }) {
       {loading ? (
         <div className="spinner"></div>
       ) : (
-        <div className="mx-auto flex w-11/12 max-w-maxContent flex-col-reverse justify-between gap-y-12 py-12 md:flex-row md:gap-y-0 md:gap-x-12">
+        <div className="mx-auto flex w-11/12 max-w-[1160px] flex-col-reverse items-center justify-between gap-y-12 py-12 md:flex-row md:gap-y-0 md:gap-x-12">
           <div className="mx-auto w-11/12 max-w-[450px] md:mx-0">
             <h1 className="text-[1.875rem] font-semibold leading-[2.375rem] text-richblack-5">
               {title}
@@ -25,6 +25,20 @@ function Template({ title, description1, description2, image, formType }) {
               </span>
             </p>
             {formType === "signup" ? <SignupForm /> : <LoginForm />}
+            <div className="my-4 flex w-full items-center gap-x-2">
+              <div className="h-px w-full bg-richblack-700" />
+              <p className="font-medium leading-[1.375rem] text-richblack-700">
+                OR
+              </p>
+              <div className="h-px w-full bg-richblack-700" />
+            </div>
+            <button
+              type="button"
+              className="mt-6 flex w-full items-center justify-center gap-x-2 rounded-[8px] border border-richblack-700 px-[12px] py-[8px] font-medium text-richblack-100"
+            >
+              <FcGoogle />
+              <span>Sign in with Google</span>
+            </button>
           </div>
           <div className="relative mx-auto w-11/12 max-w-[450px] md:mx-0">
             <img
