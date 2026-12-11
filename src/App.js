@@ -5,6 +5,8 @@ import OpenRoute from "./components/core/Auth/OpenRoute";
 import { Routes, Route } from "react-router-dom";
 import Signup from "../src/pages/Signup.jsx";
 import Login from "../src/pages/Login";
+import Dashboard from "./pages/Dashboard";
+import ForgotPassword from "../src/pages/ForgotPassword.jsx";
 
 function App() {
 
@@ -14,29 +16,37 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route
-            path="signup"
-            element={
-              <OpenRoute>
-                <Signup/>
-              </OpenRoute>
-            }
-          />
-          <Route
-          path="login"
+          path="/signup"
           element={
             <OpenRoute>
-              <Login/>
+              <Signup />
             </OpenRoute>
           }
         />
-        {/* <Route
+        <Route
+          path="/login"
+          element={
+            <OpenRoute>
+              <Login />
+            </OpenRoute>
+          }
+        />
+        <Route
           path="/dashboard"
           element={
             <OpenRoute>
               <Dashboard />
             </OpenRoute>
           }
-        /> */}
+        />
+        <Route
+          path="/forgot-password"
+          element={
+            <OpenRoute>
+                <ForgotPassword/>
+            </OpenRoute>
+          } 
+        />
       </Routes>
     </div>
   );
