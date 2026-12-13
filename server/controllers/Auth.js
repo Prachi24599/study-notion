@@ -76,7 +76,7 @@ const signUp = async (req, res) => {
         //fetch data from req.body
         const {firstName, lastName, email, password, confirmPassword, accountType, contactNumber, otp} = req.body;  
         //Validate data
-        if(!firstName || !lastName || !email || !password || !confirmPassword || !contactNumber || !otp){
+        if(!firstName || !lastName || !email || !password || !confirmPassword || !otp){
             return res.status(403).json({
                 success : false,
                 message : "All fields are required!"
