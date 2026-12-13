@@ -7,6 +7,7 @@ import Signup from "../src/pages/Signup.jsx";
 import Login from "../src/pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ForgotPassword from "../src/pages/ForgotPassword.jsx";
+import UpdatePassword from "./pages/UpdatePassword";
 
 function App() {
 
@@ -44,6 +45,14 @@ function App() {
           element={
             <OpenRoute>
                 <ForgotPassword/>
+            </OpenRoute>
+          } 
+        />
+       <Route
+          path="/update-password/:id"
+          element={
+            <OpenRoute>
+             <UpdatePassword />
             </OpenRoute>
           } 
         />

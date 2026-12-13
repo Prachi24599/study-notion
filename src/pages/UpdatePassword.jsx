@@ -1,13 +1,14 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { resetPassword } from '../services/operations/authAPI';
-import { useLocation } from 'react-router-dom';
+import { resetPassword } from '../services/operations/authAPI'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { FiEye } from "react-icons/fi";
 import { FiEyeOff } from "react-icons/fi";
 
-const UpdatePassword = () => {t
+const UpdatePassword = () => {
     const dispatch = useDispatch();
-    const location = useLocation();
+    const navigate = useNavigate();
+    const { id: token } = useParams();
 
     const {loading} = useSelector((state) => state.auth);
     const [showPassword, setShowPassword] = useState(false);
@@ -16,25 +17,24 @@ const UpdatePassword = () => {t
         password : "",
         confirmPassword : ""
     }); 
-    const {password, confirmPassword} = formData();
+    const {password, confirmPassword} = formData;
 
     const handleOnChange = (e) => {
         setFormData((prevData) => (
             {
                 ...prevData,
-                [e.target.value] : e.target.value
+                [e.target.name] : e.target.value
             }
         ))
     }
 
     const handleOnSubmit = (e) => {
         e.preventDefault();
-        const location = location.pathname.split("/").at(-1);
-        dispatch(resetPassword(password, confirmPassword));
+        dispatch(resetPassword(password, confirmPassword, token, navigate));
     }
 
     return (
-        <div>
+        <div className='text-white'>
             {
                 loading ? (
                     <div>Loading...</div>
@@ -51,11 +51,14 @@ const UpdatePassword = () => {t
                                     name='password'
                                     value={password}
                                     onChange={handleOnChange}
+                                    placeholder='Enter new password'
                                 />
                             </label>
-                            <span>
+                            <span className='cursor-pointer' onClick={() => setShowPassword((prev) => !prev)}>
                                 {
-                                    showPassword ? <FiEyeOff/> : <FiEye/> 
+                                    showPassword 
+                                        ? <FiEyeOff fontSize={24}/> 
+                                        : <FiEye fontSize={24}/> 
                                 }
                             </span>
 
@@ -64,16 +67,27 @@ const UpdatePassword = () => {t
                                 <input 
                                     required
                                     type={showConfirmPassword ? "text" : "password"}
-                                    name='confirm password'
+                                    name='confirmPassword'
                                     value={confirmPassword}
                                     onChange={handleOnChange}
+                                    placeholder='Confirm new password'
                                 />
                             </label>
-                            <span>
+                            <span className='cursor-pointer' onClick={() => setShowConfirmPassword((prev) => !prev)}>
                                 {
-                                    showConfirmPassword ? <FiEyeOff/> : <FiEye/>
+                                    showConfirmPassword 
+                                        ? <FiEyeOff fontSize={24}/> 
+                                        : <FiEye fontSize={24}/>
                                 }
                             </span>
+                            <button type='submit'>
+                                Reset Password
+                            </button>
+                            <div>
+                                <Link to="/login">
+                                    <p>Back to login</p>
+                                </Link>
+                            </div>
                         </form>
                     </div>
                 )
