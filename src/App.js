@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import ForgotPassword from "../src/pages/ForgotPassword.jsx";
 import UpdatePassword from "./pages/UpdatePassword";
 import VerifyEmail from "./components/core/HomePage/VerifyEmail.jsx";
+import About from "./pages/About.jsx";
 
 function App() {
 
@@ -62,6 +63,14 @@ function App() {
          element={
            <OpenRoute>
              <VerifyEmail />
+           </OpenRoute>
+         }
+       />
+       <Route
+         path="/about"
+         element={
+           <OpenRoute>
+             <About />
            </OpenRoute>
          }
        />
