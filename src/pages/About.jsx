@@ -1,3 +1,4 @@
+import { HighlightText } from "../components/core/HomePage/HighlightText";
 import BannerImage1 from "../assets/Images/aboutus1.webp";
 import BannerImage2 from "../assets/Images/aboutus2.webp";
 import BannerImage3 from "../assets/Images/aboutus3.webp";
@@ -17,14 +18,7 @@ const About = () => {
             <div className='w-full'>
                 <header className='mx-auto max-w-4xl text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl'>
                     Driving Innovation in Online Education for a
-                    <span
-                        className='bg-clip-text font-bold text-transparent'
-                        style={{
-                            backgroundImage: "linear-gradient(118.19deg, #1FA2FF -3.62%, #12D8FA 50.44%, #A6FFCB 104.51%)"
-                        }}
-                    >
-                        {" "}Brighter Future
-                    </span>
+                    <HighlightText text={"Brighter Future"} />
                 </header>
                 <p className='mx-auto mt-5 max-w-3xl text-base leading-7 text-richblack-300 sm:text-lg'>With our online coding courses, you can learn at your own pace, from anywhere in the world, and get access to a wealth of resources, including hands-on projects, quizzes, and personalized feedback from instructors.</p>
             </div>
