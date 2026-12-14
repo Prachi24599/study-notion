@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { contactusEndpoint } from '../../services/apis';
 import { apiConnector } from '../../services/apiconnector';
+import CountryCode from "../../data/countrycode.json";
 
 const ContactUsForm = () => {
     const [loading, setLoading] = useState(false);
@@ -37,6 +38,12 @@ const ContactUsForm = () => {
             setLoading(false);
         }
     }
+
+    const phoneNumberRegistration = register("phoneNo", {
+        required: {value: true, message: "Please enter phone number"},
+        maxLength: {value: 10, message: "Invalid phone number"},
+        minLength: {value: 8, message: "Invalid phone number"}
+    });
 
     return (
         <form onSubmit={handleSubmit(submitContactForm)} className='w-full'>
@@ -93,6 +100,52 @@ const ContactUsForm = () => {
                             </span>
                         )
                     }
+                </div>
+                {/* Phone Number */}
+                <div className='flex flex-col gap-2'>
+                    <label htmlFor='phonenumber' className='text-sm font-medium text-richblack-5'>Phone Number</label>
+                    <div className='flex flex-col gap-3 sm:flex-row'>
+                        {/* Dropdown */}
+                        <div className='w-full sm:w-1/3'>
+                            <select
+                                name='dropdown'
+                                id='dropdown'
+                                className='w-full rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
+                                {...register("countrycode", {required : true})}
+                            >
+                                {
+                                    CountryCode.map((element, index) => {
+                                        return (
+                                            <option key={index} value={element.code}>
+                                                {element.code} - {element.country}
+                                            </option>
+                                        )
+                                    })
+                                }
+                            </select>
+                        </div>
+                        {/* Phone Number */}
+                        <div className='w-full flex-1'>
+                            <input 
+                                type='tel'
+                                name='phonenumber'
+                                inputMode='numeric'
+                                id='phonenumber'
+                                placeholder='12345 67890'
+                                className='w-full rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 placeholder:text-richblack-400 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
+                                {...phoneNumberRegistration}
+                                onChange={(event) => {
+                                    event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "");
+                                    phoneNumberRegistration.onChange(event);
+                                }}
+                            />
+                        </div>
+                    </div>
+                    {errors.phoneNo && (
+                        <span className='text-sm text-pink-200'>
+                            {errors.phoneNo.message}
+                        </span>
+                    )}
                 </div>
                 {/* message  */}
                 <div className='flex flex-col gap-2'>
