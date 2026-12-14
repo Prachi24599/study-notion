@@ -8,8 +8,8 @@ import CodeBlocks from "../components/core/HomePage/CodeBlocks.jsx";
 import TimelineSection from "../components/core/HomePage/TimelineSection.jsx";
 import LearningLanguageSection from "../components/core/HomePage/LearningLanguageSection.jsx";
 import InstructorSection from "../components/core/HomePage/InstructorSection.jsx";
-import ReviewSection from "../components/core/HomePage/ReviewSection.jsx";
 import ExploreMore from "../components/core/HomePage/ExploreMore.jsx";
+import ReviewSlider from "../components/core/HomePage/ReviewSlider.jsx";
 
 const Home = () => {
   return (
@@ -178,7 +178,7 @@ const Home = () => {
       {/* Section 3 */}
       <div className="w-11/12 mx-auto max-w-maxContent flex-col items-center justify-between gap-8 first-letter, bg-richblack-900 text-white">
             <InstructorSection />
-            <ReviewSection />
+            <ReviewSlider />
       </div>
 
       {/* Footer */}
