@@ -39,22 +39,23 @@ const ContactUsForm = () => {
     }
 
     return (
-        <form onSubmit={handleSubmit(submitContactForm)}> 
-            <div className='flex flex-col gap-8'>
-                <div className='flex gap-5'>
+        <form onSubmit={handleSubmit(submitContactForm)} className='w-full'>
+            <div className='flex flex-col gap-6'>
+                <div className='flex flex-col gap-5 sm:flex-row'>
                     {/* Firstname */}
-                    <div className='flex flex-col'>
-                        <label htmlFor='firstname'>First Name</label>
+                    <div className='flex w-full flex-col gap-2'>
+                        <label htmlFor='firstname' className='text-sm font-medium text-richblack-5'>First Name</label>
                         <input 
                             type="text" 
                             name="firstname" 
                             id="firstname" 
                             placeholder='Enter first name'
+                            className='w-full rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 placeholder:text-richblack-400 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
                             {...register("firstname", {required:true})}
                         />
                         {
                             errors.firstname && (
-                                <span>
+                                <span className='text-sm text-pink-200'>
                                     Please enter your name
                                 </span>
                             )
@@ -62,49 +63,52 @@ const ContactUsForm = () => {
                     </div>
 
                     {/* Lastname */}
-                    <div className='flex flex-col'>
-                        <label htmlFor='lastname'>Last Name</label>
+                    <div className='flex w-full flex-col gap-2'>
+                        <label htmlFor='lastname' className='text-sm font-medium text-richblack-5'>Last Name</label>
                         <input 
                             type="text" 
                             name="lastname" 
                             id="lastname" 
                             placeholder='Enter last name'
+                            className='w-full rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 placeholder:text-richblack-400 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
                             {...register("lastname")}
                         />
                     </div>
                 </div>
                 {/* Email  */}
-                <div className='flex flex-col'>
-                    <label htmlFor='email'>Email address</label>
+                <div className='flex flex-col gap-2'>
+                    <label htmlFor='email' className='text-sm font-medium text-richblack-5'>Email address</label>
                     <input 
                         type="email"
                         name="email"
                         id="email"
                         placeholder='Enter email address'
+                        className='w-full rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 placeholder:text-richblack-400 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
                         {...register("email", {required:true})}
                     />
                     {
                         errors.email && (
-                            <span>
+                            <span className='text-sm text-pink-200'>
                                 Please enter your email address
                             </span>
                         )
                     }
                 </div>
                 {/* message  */}
-                <div className='flex flex-col'>
-                    <label htmlFor='message'>Message</label>
+                <div className='flex flex-col gap-2'>
+                    <label htmlFor='message' className='text-sm font-medium text-richblack-5'>Message</label>
                     <textarea
                         name='message'
                         id='message'
                         cols={30}
                         rows={7}
                         placeholder='Enter your message here'
+                        className='w-full resize-y rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 placeholder:text-richblack-400 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
                         {...register("message", {required : true})}
                     />
                     {
                         errors.message && (
-                            <span>
+                            <span className='text-sm text-pink-200'>
                                 Please enter your message
                             </span>
                         )
@@ -112,7 +116,7 @@ const ContactUsForm = () => {
                 </div>
                 <button 
                     type='submit'
-                    className='rounded-md bg-yellow-50 text-center px-6 text-[16px] text-black p-2'
+                    className='w-full rounded-lg bg-yellow-50 px-6 py-3 text-center text-base font-semibold text-richblack-900 transition-colors hover:bg-yellow-25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-50'
                 >
                     Send Message
                 </button>
