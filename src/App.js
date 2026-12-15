@@ -12,6 +12,7 @@ import About from "./pages/About.jsx";
 import MyProfile from "./components/core/Dashboard/MyProfile.jsx";
 import PrivateRoute from "./components/core/Auth/PrivateRoute.jsx";
 import Error from "./pages/Error.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
 
 function App() {
 
@@ -69,13 +70,15 @@ function App() {
          }
        />
        <Route
-         path="/dashboard/my-profile"
          element={
-          <PrivateRoute>
-           <MyProfile />
-          </PrivateRoute>
+           <PrivateRoute>
+             <Dashboard />
+           </PrivateRoute>
          }
-       />
+       >
+         <Route path="/dashboard/my-profile" element={<MyProfile />} />
+          {/* <Route path="dashboard/settings" element={<Setting/>}/> */}
+       </Route>
        <Route
           path="*"
           element={
