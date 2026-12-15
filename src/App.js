@@ -5,11 +5,13 @@ import OpenRoute from "./components/core/Auth/OpenRoute";
 import { Routes, Route } from "react-router-dom";
 import Signup from "../src/pages/Signup.jsx";
 import Login from "../src/pages/Login";
-import Dashboard from "./pages/Dashboard";
 import ForgotPassword from "../src/pages/ForgotPassword.jsx";
 import UpdatePassword from "./pages/UpdatePassword";
 import VerifyEmail from "./components/core/HomePage/VerifyEmail.jsx";
 import About from "./pages/About.jsx";
+import MyProfile from "./components/core/Dashboard/MyProfile.jsx";
+import PrivateRoute from "./components/core/Auth/PrivateRoute.jsx";
+import Error from "./pages/Error.jsx";
 
 function App() {
 
@@ -31,14 +33,6 @@ function App() {
           element={
             <OpenRoute>
               <Login />
-            </OpenRoute>
-          }
-        />
-        <Route
-          path="/dashboard"
-          element={
-            <OpenRoute>
-              <Dashboard />
             </OpenRoute>
           }
         />
@@ -74,9 +68,26 @@ function App() {
            </OpenRoute>
          }
        />
+       <Route
+         path="/dashboard/my-profile"
+         element={
+          <PrivateRoute>
+           <MyProfile />
+          </PrivateRoute>
+         }
+       />
+       <Route
+          path="*"
+          element={
+            <Error />
+          }
+       />
       </Routes>
     </div>
   );
 }
 
 export default App;
+
+// OpenRoute - Even if we are not logged in, we are able to access that path
+// PrivateRoute - User needs to be logged in to access this path
