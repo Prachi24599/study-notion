@@ -15,9 +15,14 @@ import Error from "./pages/Error.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Contact from "./pages/Contact.jsx";
 import EnrolledCourses from "./components/core/Dashboard/EnrolledCourses.jsx";
+import Cart from "./components/core/Dashboard/Cart/index.jsx";
+import Settings from "./components/core/Dashboard/Settings/index.jsx";
+import { ACCOUNT_TYPE } from "./utils/constants.js";
+import { useSelector } from "react-redux";
 
 function App() {
 
+  const {user} = useSelector((state) => state.profile)
   return (
     <div className="w-screen min-h-screen bg-richblack-900 flex flex-col font-inter">
       <Navbar/>
@@ -77,8 +82,16 @@ function App() {
          }
        >
          <Route path="/dashboard/my-profile" element={<MyProfile />} />
-          {/* <Route path="dashboard/settings" element={<Setting/>}/> */}
-          <Route path="dashboard/enrolled-courses" element={<EnrolledCourses/>} />
+          <Route path="dashboard/settings" element={<Settings/>}/>
+        
+          {
+            user?.accountType === ACCOUNT_TYPE.STUDENT && (
+              <>
+                <Route path="dashboard/enrolled-courses" element={<EnrolledCourses/>} />
+                <Route path="dashboard/cart" element={<Cart/>} />
+              </>
+            )
+          }
        </Route>
        <Route 
         path="/contact" 
