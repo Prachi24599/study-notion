@@ -39,7 +39,7 @@ const resetPasswordToken = async (req, res) => {
         )
         console.log("updatedDetails", updatedDetails);
         //create url
-        const url = `http://localhost:3000/update-password/${token}`
+        const url = `${process.env.REACT_APP_BASE_URL}/update-password/${token}`
         //Send mail containing the url
         await mailSender(email, 
                         "Password Reset Link - Study Notion",
