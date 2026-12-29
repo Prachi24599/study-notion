@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, matchPath } from "react-router-dom";
 import logo from "../../assets/Logo.svg";
-import { toast } from "react-hot-toast";
 import { NavbarLinks } from "../../data/navbar-links"
 import { useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";

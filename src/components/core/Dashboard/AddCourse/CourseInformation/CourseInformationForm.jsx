@@ -22,11 +22,10 @@ const CourseInformationForm = () => {
     const {token} = useSelector((state) => state.auth);
     const [loading, setLoading] = useState(false);
     const [courseCategories, setCourseCategories] = useState([]);
-    const [step, setStep] = useState(1); //confirm it
 
     useEffect(() => {
         const getCategories = async() => {
-            setLoading();
+            setLoading(true);
             const categories = await fetchCourseCategories();
             if(categories.length > 0) {
                 setCourseCategories(categories);
@@ -46,23 +45,7 @@ const CourseInformationForm = () => {
         }   
 
         getCategories();
-    }, [])
-
-    const isFormUpdated = () => {
-        const currentValues = getValue();
-        if(currentValues.courseTitle !== course.courseName || 
-            currentValues.courseShortDesc !== course.courseDescription ||
-            currentValues.coursePrice !== course.Price || 
-            // currentValues.courseTags.toString() !== course.tag.toString() ||
-            currentValues.courseBenefits !== course.whatYouWillLearn ||
-            currentValues.courseCategory._id !== course.category._id ||
-            // currentValues.courseImage !== course.thumbnail ||
-            currentValues.courseRequirement.toString() !== course.instructions.toString()
-        )
-            return true;
-        else
-            return false;
-    }
+    }, [course, editCourse, setValue])
 
     //handle next button click
     const onSubmit = async(data) => {
@@ -101,7 +84,6 @@ const CourseInformationForm = () => {
            const result = await editCourseDetails(formData, token);
            setLoading(false);
            if(result) {
-            setStep(2);
             dispatch(setCourse(result));
            }
         }else {
