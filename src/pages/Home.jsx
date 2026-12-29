@@ -10,6 +10,7 @@ import LearningLanguageSection from "../components/core/HomePage/LearningLanguag
 import InstructorSection from "../components/core/HomePage/InstructorSection.jsx";
 import ExploreMore from "../components/core/HomePage/ExploreMore.jsx";
 import ReviewSlider from "../components/core/HomePage/ReviewSlider.jsx";
+import Footer from "../components/common/Footer";
 
 const Home = () => {
   return (
@@ -181,8 +182,7 @@ const Home = () => {
             <ReviewSlider />
       </div>
 
-      {/* Footer */}
-
+      <Footer />
     </div>
   );
 };  
