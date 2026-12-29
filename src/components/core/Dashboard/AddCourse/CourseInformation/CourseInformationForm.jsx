@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { set, useForm } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux';
 import { editCourseDetails, fetchCourseCategories } from '../../../../../services/operations/courseDetailsAPI';
+import { setCourse } from '../../../../../slices/courseSlice';
 import { HiOutlineCurrencyRupee } from "react-icons/hi2";
 import RequirementField from './RequirementField';
 import IconBtn from '../../../../common/IconBtn';
@@ -18,6 +19,7 @@ const CourseInformationForm = () => {
 
     const dispatch = useDispatch();
     const {course, editCourse} = useSelector((state) => state.course);
+    const {token} = useSelector((state) => state.auth);
     const [loading, setLoading] = useState(false);
     const [courseCategories, setCourseCategories] = useState([]);
     const [step, setStep] = useState(1); //confirm it
@@ -100,7 +102,7 @@ const CourseInformationForm = () => {
            setLoading(false);
            if(result) {
             setStep(2);
-            dispatch(setCouurse(result));
+            dispatch(setCourse(result));
            }
         }else {
             toast.error("No changed made to the form")
