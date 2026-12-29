@@ -6,33 +6,33 @@ import { Button } from './Button';
 
 const LearningLanguageSection = () => {
   return (
-    <div className='flex flex-col gap-5 mt-32 items-center'>
-      <div className='text-4xl font-semibold text-center'>
+    <div className='mt-20 flex flex-col items-center gap-5 sm:mt-32'>
+      <div className='text-center text-3xl font-semibold sm:text-4xl'>
           Your swiss Knife for
           <HighlightText text={"learning any language"}/>
       </div>
 
-      <div className='text-center text-richblack-600 mx-auto text-base mt-2 font-medium w-[70%]'>
+      <div className='mx-auto mt-2 w-full text-center text-base font-medium text-richblack-600 sm:w-[85%] lg:w-[70%]'>
           Using spin making learning multiple languages easy. with 20+ languages realistic voice-over, progress tracking, custom schedule and more.
       </div>
 
-      <div className='flex flex-row items-center justify-center mt-5'>
+      <div className='mt-5 flex w-full items-center justify-center'>
         <img 
           src={know_your_progress}
           alt = "KnowYourProgressImage"
-          className='object-contain -mr-32'
+          className='w-1/3 min-w-0 object-contain md:-mr-32'
         />
 
          <img 
           src={compare_with_others}
           alt = "CompareWithOthersImage"
-          className='object-contain'
+          className='w-1/3 min-w-0 object-contain'
         />
 
          <img 
           src={plan_your_lesson}
           alt = "PlanYourLessonImage"
-          className='object-contain -ml-36'
+          className='w-1/3 min-w-0 object-contain md:-ml-36'
         />
 
       </div>

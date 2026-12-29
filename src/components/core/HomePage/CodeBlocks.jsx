@@ -5,7 +5,7 @@ import { TypeAnimation } from 'react-type-animation';
 
 const CodeBlocks = ({position, heading, subheading, ctabtn1, ctabtn2, codeblock, backgroundGradient, codeColor}) => {
   return (
-    <div className={`mx-auto my-12 flex w-full ${position} items-center justify-between gap-10 lg:my-20 lg:gap-16`}>
+    <div className={`mx-auto my-12 flex w-full flex-col ${position} items-center justify-between gap-8 lg:my-20 lg:gap-16`}>
         {/**Section 1 */}
         <div className='flex w-full min-w-0 flex-col gap-6 lg:w-1/2 lg:gap-8'>
             {heading}

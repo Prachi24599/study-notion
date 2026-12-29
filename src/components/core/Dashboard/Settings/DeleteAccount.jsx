@@ -22,8 +22,8 @@ export default function DeleteAccount() {
 
   return (
     <>
-      <div className="my-10 flex flex-row gap-x-5 rounded-md border-[1px] border-pink-700 bg-pink-900 p-8 px-12">
-        <div className="flex aspect-square h-14 w-14 items-center justify-center rounded-full bg-pink-700">
+      <div className="my-6 flex flex-col gap-5 rounded-md border-[1px] border-pink-700 bg-pink-900 p-4 sm:my-10 sm:flex-row sm:gap-x-5 sm:p-8 sm:px-12">
+        <div className="flex aspect-square h-14 w-14 shrink-0 items-center justify-center rounded-full bg-pink-700">
           <FiTrash2 className="text-3xl text-pink-200" />
         </div>
         <div className="flex flex-col space-y-2">

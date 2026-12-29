@@ -65,7 +65,7 @@ const VerifyEmail = () => {
                             inputType="tel"
                             shouldAutoFocus
                             containerStyle="flex w-full justify-between gap-0 sm:gap-2 md:gap-1"
-                            inputStyle="h-14 w-30 rounded-lg border border-richblack-600 bg-richblack-900 text-center text-xl font-semibold text-richblack-5 focus:border-yellow-50 focus:outline-none sm:h-16 sm:w-14 sm:text-2xl md:w-[3.75rem]"
+                            inputStyle="h-12 w-9 rounded-lg border border-richblack-600 bg-richblack-900 text-center text-lg font-semibold text-richblack-5 focus:border-yellow-50 focus:outline-none sm:h-16 sm:w-14 sm:text-2xl md:w-[3.75rem]"
                             renderInput={(props) => <input {...props} />}
                         />
                         <button

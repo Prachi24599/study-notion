@@ -23,8 +23,8 @@ const Sidebar = () => {
     }
 
     return (
-        <aside className="flex h-[calc(100vh-3.5rem)] min-w-[250px] flex-col border-r border-richblack-700 bg-richblack-800 py-10">
-            <nav aria-label="Dashboard navigation" className="flex flex-col">
+        <aside className="flex w-full min-w-0 flex-col border-b border-richblack-700 bg-richblack-800 py-3 md:h-[calc(100vh-3.5rem)] md:min-w-[250px] md:w-auto md:border-b-0 md:border-r md:py-10">
+            <nav aria-label="Dashboard navigation" className="flex min-w-0 flex-row overflow-x-auto md:flex-col">
                 {sidebarLinks.map((link) => {
                     if (link.type && user?.accountType !== link.type) return null;
                     return (
@@ -33,9 +33,9 @@ const Sidebar = () => {
                 })}
             </nav>
 
-            <div className="mx-auto my-6 h-px w-10/12 bg-richblack-600" />
+            <div className="mx-auto my-2 hidden h-px w-10/12 bg-richblack-600 md:my-6 md:block" />
 
-            <div className="flex flex-col">
+            <div className="flex flex-row items-center gap-1 md:flex-col md:items-stretch">
                 <SidebarLink
                     link={{name: "Settings", path: "/dashboard/settings"}}
                     iconName="VscSettingsGear"

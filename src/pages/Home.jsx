@@ -28,16 +28,16 @@ const Home = () => {
             </div>
         </Link> 
 
-        <div className="text-center text-4xl font-semibold mt-7">
+        <div className="mt-7 text-center text-3xl font-semibold sm:text-4xl">
           Empower Your Future with
           <HighlightText text={"Coding Skills"}></HighlightText>
         </div>
 
-        <div className="w-[90%] text-center text-lg font-bold text-richblack-300 mt-4">
+        <div className="mt-4 w-full text-center text-base font-bold text-richblack-300 sm:w-[90%] sm:text-lg">
           With our online coding courses, you can learn at your own pace, from anywhere in the world, and get access to a wealth of resources, including hands-on projects, quizzes, and personalized feedback from instructors. 
         </div>
 
-        <div className="flex flex-row gap-7 mt-8">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:gap-7">
             <Button active={true} linkto={"/signup"}>
               Learn More
             </Button>
@@ -126,9 +126,9 @@ const Home = () => {
 
       {/* Section 2 */}
       <div className="bg-pure-greys-5 text-richblack-700">
-          <div className="homepage_bg h-[333px]">
-              <div className="w-11/12 max-w-maxContent flex items-center gap-5 mx-auto pt-32 justify-center">
-                  <div className="flex flex-row gap-7 text-black">
+          <div className="homepage_bg h-[240px] sm:h-[333px]">
+              <div className="mx-auto flex w-11/12 max-w-maxContent items-center justify-center gap-5 pt-20 sm:pt-32">
+                  <div className="flex flex-col gap-4 text-black sm:flex-row sm:gap-7">
                       <Button active={true} linkto={"/signup"}>
                           <div className="flex flex-row items-center gap-2">
                             Explore Full Catalog
@@ -177,7 +177,7 @@ const Home = () => {
 
 
       {/* Section 3 */}
-      <div className="w-11/12 mx-auto max-w-maxContent flex-col items-center justify-between gap-8 first-letter, bg-richblack-900 text-white">
+      <div className="mx-auto flex w-11/12 max-w-maxContent flex-col items-center justify-between gap-8 bg-richblack-900 text-white">
             <InstructorSection />
             <ReviewSlider />
       </div>

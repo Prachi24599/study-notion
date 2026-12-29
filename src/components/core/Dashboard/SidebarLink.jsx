@@ -13,7 +13,7 @@ const SidebarLink = ({link, iconName}) => {
     return (
         <NavLink
             to={link.path}
-            className={`relative flex items-center gap-x-2 px-8 py-2 text-sm font-medium transition-colors ${
+            className={`relative flex shrink-0 items-center gap-x-2 whitespace-nowrap px-4 py-3 text-sm font-medium transition-colors md:px-8 md:py-2 ${
                 isActive
                     ? "bg-yellow-800 text-yellow-50"
                     : "text-richblack-300 hover:bg-richblack-700 hover:text-richblack-25"

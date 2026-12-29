@@ -87,7 +87,7 @@ function SignupForm() {
       <Tab tabData={tabData} field={accountType} setField={setAccountType} />
       {/* Form */}
       <form onSubmit={handleOnSubmit} className="w-full flex flex-col gap-y-4">
-        <div className="flex gap-x-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:gap-x-4">
           <label className="w-full">
             <p className="text-richblack-5 text-[0.875rem] mb-1 leading-[1.375rem]">
               First Name <sup className="text-pink-200">*</sup>
@@ -131,7 +131,7 @@ function SignupForm() {
             className="bg-richblack-800 rounded-[0.5rem] text-richblack-5 w-full p-[12px]"
           />
         </label>
-        <div className="flex gap-x-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:gap-x-4">
           <label className="w-full relative">
             <p className="text-richblack-5 text-[0.875rem] mb-1 leading-[1.375rem]">
               Create Password <sup className="text-pink-200">*</sup>

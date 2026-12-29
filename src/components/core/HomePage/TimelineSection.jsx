@@ -32,14 +32,14 @@ const timeline = [
 const TimelineSection = () => {
   return (
     <div>
-      <div className='flex flex-row gap-15 items-center'>
+      <div className='flex flex-col items-stretch gap-10 lg:flex-row lg:items-center'>
         {/* Left Side */}
-        <div className='w-[45%] flex flex-col gap-5'>
+        <div className='flex w-full flex-col gap-5 lg:w-[45%]'>
             {
               timeline.map((element, index) => {
                 return (
-                  <div className="flex flex-row gap-6" key={index}>
-                      <div className="w-[50px] h-[50px] bg-white flex items-center justify-center">
+                  <div className="flex flex-row gap-4 sm:gap-6" key={index}>
+                      <div className="flex h-[50px] w-[50px] shrink-0 items-center justify-center bg-white">
                         <img src={element.Logo} alt="" />
                       </div>
                       <div>
@@ -53,21 +53,21 @@ const TimelineSection = () => {
         </div>
 
         {/* Right Side */}
-        <div className="relative shadow-blue-5">
+        <div className="relative mx-auto mb-12 w-full max-w-2xl sm:mb-14 lg:mb-0 lg:flex-1">
             <img src={TimelineImage} 
                 alt="timelineImage"
-                className="shadow-white object-cover h-fit"
+                className="h-auto w-full rounded-xl object-cover"
             />
 
-            <div className="absolute w-[70%] bg-caribbeangreen-700 flex flex-row translate-x-[25%] translate-y-[-50%] text-white uppercase py-10">
-                <div className="flex flex-row gap-5 items-center border-r border-caribbeangreen-300 px-7">
-                    <p className="text-3xl font-bold">10</p>
-                    <p className="text-caribbeangreen-300 text-sm">Years of Experience</p>
+            <div className="absolute left-1/2 top-full flex w-[94%] -translate-x-1/2 -translate-y-1/2 flex-col bg-caribbeangreen-700 text-white uppercase sm:w-[85%] sm:flex-row">
+                <div className="flex items-center gap-3 border-b border-caribbeangreen-300/50 px-4 py-4 sm:w-1/2 sm:justify-center sm:border-b-0 sm:border-r sm:px-5 sm:py-6">
+                    <p className="text-2xl font-bold sm:text-3xl">10</p>
+                    <p className="text-xs text-caribbeangreen-300 sm:text-sm">Years of Experience</p>
                 </div>
 
-                <div className="flex gap-5 items-center px-7">
-                    <p className="text-3xl font-bold">250</p>
-                    <p className="text-caribbeangreen-300 text-sm">Types of Courses</p>
+                <div className="flex items-center gap-3 px-4 py-4 sm:w-1/2 sm:justify-center sm:px-5 sm:py-6">
+                    <p className="text-2xl font-bold sm:text-3xl">250</p>
+                    <p className="text-xs text-caribbeangreen-300 sm:text-sm">Types of Courses</p>
                 </div>
             </div>
         </div>
