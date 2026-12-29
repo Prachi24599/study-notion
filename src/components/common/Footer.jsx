@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import Logo from "../../assets/Logo/Logo-Full-Light.png";
 
 // Icons
-import { FaFacebook, FaGoogle, FaTwitter, FaYoutube } from "react-icons/fa";
+import { FaBriefcase, FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 const BottomFooter = ["Privacy Policy", "Cookie Policy", "Terms"];
 const Resources = [
@@ -46,11 +46,41 @@ const Footer = () => {
                   );
                 })}
               </div>
-              <div className="flex gap-3 text-lg">
-                <FaFacebook />
-                <FaGoogle />
-                <FaTwitter />
-                <FaYoutube />
+              <div aria-label="Connect with Prachi" className="flex flex-wrap gap-3 text-lg">
+                <a
+                  href="https://www.linkedin.com/in/prachi-polakhare/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="transition-colors hover:text-richblack-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-50"
+                >
+                  <FaLinkedinIn aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/Prachi24599"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="transition-colors hover:text-richblack-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-50"
+                >
+                  <FaGithub aria-hidden="true" />
+                </a>
+                <a
+                  href="https://prachi-polakhare.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Portfolio"
+                  className="transition-colors hover:text-richblack-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-50"
+                >
+                  <FaBriefcase aria-hidden="true" />
+                </a>
+                <a
+                  href="mailto:polakhare.prachi@gmail.com"
+                  aria-label="Email Prachi"
+                  className="transition-colors hover:text-richblack-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-50"
+                >
+                  <FaEnvelope aria-hidden="true" />
+                </a>
               </div>
               <div></div>
             </div>
