@@ -94,65 +94,82 @@ const CourseInformationForm = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className='rounded-md border-richblack-700 bg-richblack-800 p-6 space-y-8'
+            className='space-y-7 rounded-xl border border-richblack-700 bg-richblack-800 p-5 shadow-lg shadow-black/10 sm:p-7'
         >
+            <div className="border-b border-richblack-700 pb-5">
+                <h2 className="text-xl font-semibold text-richblack-5">Course Information</h2>
+                <p className="mt-1 text-sm leading-6 text-richblack-300">
+                    Add the key details that help learners understand what your course offers.
+                </p>
+            </div>
             <div>
-                <label htmlFor='courseTitle'>Course Title <sup>*</sup></label>
+                <label htmlFor='courseTitle' className="mb-2 block text-sm font-medium text-richblack-50">
+                    Course Title <sup className="text-pink-200">*</sup>
+                </label>
                 <input
                     id='courseTitle'
                     placeholder='Enter Course Title'
                     {...register("courseTitle", {required: true})}
-                    className='w-full'
+                    className='w-full rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 placeholder:text-richblack-400 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
                 />
                 {
                     errors.courseTitle && (
-                        <span>Course Title is required</span>
+                        <span className="mt-2 block text-sm text-pink-200">Course Title is required</span>
                     )
                 }
             </div>
 
             <div>
-                <label htmlFor='courseShortDesc'>Course Short Description<sup>*</sup></label>
+                <label htmlFor='courseShortDesc' className="mb-2 block text-sm font-medium text-richblack-50">
+                    Course Short Description <sup className="text-pink-200">*</sup>
+                </label>
                 <textarea 
                     id='courseShortDesc'
                     placeholder='Enter Description'
                     {...register("courseShortDesc", {required:true})}
-                    className='min-h-[140px] w-full'
+                    className='min-h-[140px] w-full resize-y rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 placeholder:text-richblack-400 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
                 />
                 {
                     errors.courseShortDesc && (
-                        <span>Course Title is required</span>
-                    )
-                }
-            </div>
-
-            <div className='relative'>
-                <label htmlFor='coursePrice'>Course Price <sup>*</sup></label>
-                <input
-                    id='coursePrice'
-                    placeholder='Enter Course Price'
-                    {...register("coursePrice", {required: true, valueAsNumber : true})}
-                    className='w-full'
-                />
-                <HiOutlineCurrencyRupee className='absolute top-1/2 text-richblack-400'/>
-                {
-                    errors.courseTitle && (
-                        <span>Course Price is required</span>
+                        <span className="mt-2 block text-sm text-pink-200">Course Title is required</span>
                     )
                 }
             </div>
 
             <div>
-                <label htmlFor='courseCategory'>Course Category<sup>*</sup></label>
+                <label htmlFor='coursePrice' className="mb-2 block text-sm font-medium text-richblack-50">
+                    Course Price <sup className="text-pink-200">*</sup>
+                </label>
+                <div className="relative">
+                    <HiOutlineCurrencyRupee aria-hidden="true" className='pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-xl text-richblack-300'/>
+                    <input
+                        id='coursePrice'
+                        placeholder='Enter Course Price'
+                        {...register("coursePrice", {required: true, valueAsNumber : true})}
+                        className='w-full rounded-lg border border-richblack-600 bg-richblack-900 py-3 pl-11 pr-4 text-richblack-5 placeholder:text-richblack-400 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
+                    />
+                </div>
+                {
+                    errors.courseTitle && (
+                        <span className="mt-2 block text-sm text-pink-200">Course Price is required</span>
+                    )
+                }
+            </div>
+
+            <div>
+                <label htmlFor='courseCategory' className="mb-2 block text-sm font-medium text-richblack-50">
+                    Course Category <sup className="text-pink-200">*</sup>
+                </label>
                 <select
                     id="courseCategory"
                     defaultValue=""
                     {...register("courseCategory", {required : true})}
+                    className="w-full rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50"
                 >
-                    <option value="" disabled>Choose a Category</option>
+                    <option value="" disabled className="bg-richblack-800">Choose a Category</option>
                     {
                         !loading && courseCategories.map((category, index) => (
-                            <option key={index} value={category?._id}>
+                            <option key={index} value={category?._id} className="bg-richblack-800">
                                 {category?.name}
                             </option>
                         ))
@@ -160,7 +177,7 @@ const CourseInformationForm = () => {
                 </select>
                 {
                     errors.courseCategory && (
-                        <span>Course Category is Required!</span>
+                        <span className="mt-2 block text-sm text-pink-200">Course Category is Required!</span>
                     )
                 }
             </div>
@@ -186,16 +203,18 @@ const CourseInformationForm = () => {
 
             {/* Benefits of the course */}
             <div>
-                <label htmlFor='courseBenefits'>Benefits of the course<sup>*</sup></label>
+                <label htmlFor='courseBenefits' className="mb-2 block text-sm font-medium text-richblack-50">
+                    Benefits of the course <sup className="text-pink-200">*</sup>
+                </label>
                 <textarea 
                     id='courseBenefits'
                     placeholder='Enter benefits of the course'
                     {...register("courseBenefits", {register : true})}
-                    className='min-h-[130px w-full'
+                    className='min-h-[130px] w-full resize-y rounded-lg border border-richblack-600 bg-richblack-900 px-4 py-3 text-richblack-5 placeholder:text-richblack-400 transition-colors focus:border-yellow-50 focus:outline-none focus:ring-1 focus:ring-yellow-50'
                 />
                 {
                     errors.courseBenefits && (
-                        <span>
+                        <span className="mt-2 block text-sm text-pink-200">
                             Benefits of the course are required**
                         </span>
                     )
@@ -210,12 +229,12 @@ const CourseInformationForm = () => {
                 setValue={setValue}
                 getValue={getValue}
             />
-            <div>
+            <div className="flex flex-wrap justify-end gap-3 border-t border-richblack-700 pt-5">
                 {
                     editCourse && (
                         <button 
                             // onClick={() => dispatch(setStep(2))}    
-                            className='flex items-center gap-x-2 bg-richblack-300'                    
+                            className='rounded-lg border border-richblack-600 px-4 py-2.5 text-sm font-semibold text-richblack-100 transition-colors hover:border-richblack-400 hover:bg-richblack-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-50'
                         >
                             Continue without saving
                         </button>
@@ -223,6 +242,7 @@ const CourseInformationForm = () => {
                 }
                 <IconBtn 
                     text={!editCourse ? "Next" : "Save Changes"}
+                    customClasses="ml-auto justify-center rounded-lg px-6 py-3 transition-colors hover:bg-yellow-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-50 disabled:cursor-not-allowed disabled:opacity-60"
                 />
             </div>
         </form>
